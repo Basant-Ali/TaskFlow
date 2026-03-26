@@ -1,0 +1,53 @@
+﻿@model BLL.DTOs.DashboardDTO
+
+@{
+    ViewData["Title"] = "System Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-secondary">TaskFlow Overview</h2>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+                    <h6>Total Tasks</h6>
+                    <h3>@Model.TotalTasks</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+                    <h6>Completed</h6>
+                    <h3>@Model.CompletedTasks</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark shadow">
+                <div class="card-body">
+                    <h6>Pending</h6>
+                    <h3>@Model.PendingTasks</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-info text-white shadow">
+                <div class="card-body">
+                    <h6>Success Rate</h6>
+                    <h3>@Model.CompletionPercentage.ToString("0")%</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 p-4 border rounded bg-light text-center">
+        <h4>Welcome to TaskFlow Management System</h4>
+        <p>Use the navigation menu to manage your daily tasks efficiently.</p>
+        <a asp-controller="Task" asp-action="Index" class="btn btn-outline-primary">Go to My Tasks</a>
+    </div>
+</div>
